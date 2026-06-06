@@ -1,0 +1,1 @@
+- [ML CSP Predictor](csp-ml-predictor.md) — Gabor filter extraction must use 128px resize + 11px kernels or it takes 878ms; Lea Strength formula: CSP=Ne×Lea_lbs where Lea_lbs≈STR×0.0447×√Ne×MAT×spin_mod
