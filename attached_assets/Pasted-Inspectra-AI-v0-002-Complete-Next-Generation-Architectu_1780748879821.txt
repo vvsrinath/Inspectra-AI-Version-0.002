@@ -1,0 +1,392 @@
+Inspectra AI v0.002 – Complete Next Generation Architecture
+
+Based on your requirements:
+
+✅ Cotton quality grading
+✅ Cotton/Polyester/Lycra blend detection
+✅ Percentage estimation (e.g., 91% Cotton, 9% Polyester)
+✅ CSP/SPC industrial testing
+✅ Fast and lightweight
+✅ Advanced deep learning
+✅ AWS deployment
+✅ Ollama local AI
+✅ Free datasets and resources
+✅ Replit implementation
+1. Product Vision
+
+Transform Inspectra AI from:
+
+AI Cotton Grading Tool
+
+Into:
+
+AI-Powered Textile Intelligence Platform
+
+The system should answer:
+
+Is this 100% cotton?
+Is this a cotton-polyester blend?
+Is Lycra present?
+What is the estimated composition percentage?
+What is the cotton quality grade?
+Is contamination present?
+How confident is the prediction?
+Is manual review needed?
+2. User Workflow
+Upload Image
+     ↓
+Image Quality Check
+     ↓
+Image Enhancement
+     ↓
+Fiber Classification
+     ↓
+Blend Percentage Estimation
+     ↓
+Contamination Detection
+     ↓
+Quality Grading
+     ↓
+Stability/CSP Testing
+     ↓
+AI Report Generation
+     ↓
+PDF Export
+3. Deep Learning Architecture
+A. Image Quality Assessment
+Purpose
+
+Reject poor images before analysis.
+
+Checks:
+
+Blur
+Low lighting
+Resolution
+Focus quality
+
+Library:
+
+pyiqa
+
+Output:
+
+{
+  "quality_score": 94,
+  "status": "Accepted"
+}
+B. Cotton Quality Grading
+Model
+
+EfficientNetV2-S
+
+Purpose:
+
+Predict:
+
+{
+  "grade": "A",
+  "confidence": 97.5
+}
+
+Why?
+
+High accuracy
+Lightweight
+Fast inference
+C. Fiber Composition Classification
+Model
+
+ConvNeXt-Tiny
+
+Predict:
+
+{
+  "100% Cotton": 0.92,
+  "Cotton Polyester": 0.06,
+  "Cotton Lycra": 0.02
+}
+
+Why?
+
+Excellent texture recognition
+Lightweight transformer architecture
+D. Blend Percentage Estimation
+Model
+
+Custom Multi-Output Regression Network
+
+Architecture:
+
+ConvNeXt Backbone
+      ↓
+Regression Head
+      ↓
+Cotton %
+Polyester %
+Lycra %
+
+Example:
+
+{
+  "cotton": 91.2,
+  "polyester": 7.6,
+  "lycra": 1.2
+}
+E. Contamination Detection
+Model
+
+YOLOv11n-Seg
+
+Detect:
+
+Seed fragments
+Plastic contamination
+Dust particles
+Foreign fibers
+
+Output:
+
+{
+  "contamination": "Low",
+  "trash_content": 0.8
+}
+F. Explainable AI
+
+Libraries:
+
+grad-cam
+captum
+
+Purpose:
+
+Show why AI made its decision.
+
+Output:
+
+AI focused on:
+
+✓ Uniform fiber regions
+✓ Low contamination zones
+✓ Fiber texture patterns
+4. CSP/SPC Testing
+
+Since you analyze single images:
+
+Implement Prediction Stability Analysis.
+
+Generate:
+
+10 image variations
+
+Examples:
+
+Brightness +5%
+Brightness -5%
+Rotation ±3°
+Contrast ±5%
+Small zoom changes
+
+Run inference on all.
+
+Example:
+
+Test	Cotton %
+1	91.2
+2	90.9
+3	91.5
+
+Calculate:
+
+Stability Score = 96%
+
+If:
+
+Stability < 80%
+
+Result:
+
+Manual Review Recommended
+5. Accuracy Goals
+Feature	Target Accuracy
+Cotton Grading	95–97%
+Blend Detection	92–95%
+Percentage Estimation	85–90%
+Contamination Detection	95%
+Important
+
+Exact percentages from normal smartphone images are estimates, not laboratory-certified measurements.
+
+6. Free Datasets
+
+Search on Kaggle:
+
+Cotton Classification
+cotton quality dataset
+Fabric Classification
+fabric image classification dataset
+Textile Defect Detection
+textile defect detection dataset
+Texture Dataset
+
+Use:
+
+Describable Textures Dataset
+
+7. Ollama Integration
+
+Use:
+
+Gemma 3 4B
+
+Generate reports.
+
+Input:
+
+{
+  "grade": "A",
+  "cotton": 91.2,
+  "polyester": 7.8,
+  "lycra": 1.0
+}
+
+Output:
+
+The sample demonstrates premium cotton quality with an estimated composition of 91.2% cotton, 7.8% polyester, and 1.0% lycra. Contamination levels are minimal, making it suitable for high-quality textile production.
+8. AWS Infrastructure
+Training
+
+EC2:
+
+g4dn.xlarge
+Production
+
+EC2:
+
+t3.large
+
+Storage:
+
+S3
+
+Database:
+
+RDS PostgreSQL
+
+Monitoring:
+
+CloudWatch
+9. Frontend Stack
+React 19
+TypeScript
+Vite
+Tailwind CSS
+ShadCN UI
+Recharts
+
+Features:
+
+Drag and drop upload
+Real-time results
+AI explanation heatmaps
+PDF report download
+10. Backend Stack
+FastAPI
+PostgreSQL
+SQLAlchemy
+JWT Authentication
+Redis
+Celery
+11. Optimization
+
+Convert models:
+
+PyTorch
+ ↓
+ONNX
+ ↓
+ONNX Runtime
+
+Benefits:
+
+Faster inference
+Lower AWS cost
+Replit Agent Prompt
+Build Inspectra AI v0.002, an industrial AI-powered textile intelligence platform.
+
+Core Features:
+
+1. Cotton quality grading using EfficientNetV2-S.
+
+2. Fiber composition classification using ConvNeXt-Tiny to identify:
+- 100% Cotton
+- Cotton Polyester Blend
+- Cotton Lycra Blend
+- Polyester
+- Other mixed fabrics.
+
+3. Blend percentage estimation using a multi-output regression neural network to estimate cotton, polyester, and lycra percentages.
+
+4. Textile contamination detection using YOLOv11n-Seg to identify:
+- Seed fragments
+- Plastic contamination
+- Dust particles
+- Foreign fibers.
+
+5. Image quality assessment using PyIQA to reject blurry or low-quality images.
+
+6. Explainable AI using Grad-CAM and Captum heatmaps.
+
+7. CSP stability testing:
+- Generate 10 augmented versions of the image.
+- Run inference on all versions.
+- Calculate prediction stability score.
+- Flag predictions with stability below 80% for manual review.
+
+8. Generate professional textile inspection reports using Ollama with Gemma 3 4B.
+
+Frontend:
+- React 19
+- TypeScript
+- Vite
+- Tailwind CSS
+- ShadCN UI
+- Recharts.
+
+Backend:
+- FastAPI
+- PostgreSQL
+- SQLAlchemy
+- JWT Authentication
+- Redis
+- Celery.
+
+Optimization:
+- Convert all models to ONNX Runtime.
+
+Features:
+- Single image analysis
+- Batch processing
+- PDF report generation
+- Dashboard with inspection history
+- Supplier analytics
+- Confidence scores
+- Heatmap visualization.
+
+Create a production-ready architecture with Docker support, unit tests, modular code organization, and enterprise-grade UI.
+Recommended Development Order
+Phase 1
+EfficientNetV2-S
+ConvNeXt-Tiny
+FastAPI
+Phase 2
+YOLOv11n-Seg
+CSP testing
+Phase 3
+Ollama integration
+PDF reports
+Phase 4
+AWS deployment
+ONNX optimization
+
+This roadmap turns Inspectra AI into a strong industrial AI product with genuine startup potential.
