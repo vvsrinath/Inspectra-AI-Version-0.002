@@ -20,7 +20,7 @@ import { apiHeaders } from "@/lib/workspace";
 
 const NAV = [
   { href: "/", label: "Home", icon: Home },
-  { href: "/analyze", label: "AI Analyze", icon: Cpu },
+  { href: "/analyze", label: "AI Fabric Analyzer", icon: Cpu },
   { href: "/analyze-classic", label: "Cotton Grade Finder", icon: Award },
   { href: "/compare", label: "Compare", icon: GitCompare },
   { href: "/csp", label: "CSP Report", icon: Wheat },
@@ -53,7 +53,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   const navItem = (href: string, label: string, Icon: typeof Home) => {
-    const active = location === href || (href !== "/" && location.startsWith(href));
+    const active = location === href || (href !== "/" && location.startsWith(href + "/"));
     return (
       <Link
         key={href}
