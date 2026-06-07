@@ -1,11 +1,12 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowRight, GitCompare, LayoutDashboard, Upload, Sparkles } from "lucide-react";
+import { ArrowRight, GitCompare, LayoutDashboard, Upload, Sparkles, Tag } from "lucide-react";
 
 export default function WorkspaceHome() {
   return (
     <div className="flex flex-col min-h-full">
+      {/* Hero / Quick Actions */}
       <section className="flex-1 flex flex-col items-center justify-center px-4 py-12 md:py-20 max-w-3xl mx-auto w-full text-center">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-6">
           <Sparkles className="h-3.5 w-3.5" />
@@ -65,8 +66,34 @@ export default function WorkspaceHome() {
         </div>
       </section>
 
-      <footer className="border-t py-6 text-center text-xs text-muted-foreground safe-bottom">
-        © 2026 Inspectra AI · In-memory processing · No training data stored on server
+      {/* Pricing Section */}
+      <section className="border-t bg-muted/30 px-4 py-12">
+        <div className="max-w-sm mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium mb-4">
+            <Tag className="h-3 w-3" />
+            Pricing
+          </div>
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight mb-3">Pro Plan — $20 / month</h2>
+
+          <Card className="border-primary/30 shadow-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary/50" />
+            <CardContent className="p-8 flex flex-col items-center gap-3">
+              <p className="text-2xl font-bold text-muted-foreground">Coming Soon</p>
+              <p className="text-sm text-muted-foreground">Advanced features are on the way.</p>
+              <p className="text-xs text-muted-foreground/70 mt-1">
+                🔒 No data collected · No sign-up required until launch
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t py-6 px-4 text-center text-xs text-muted-foreground safe-bottom space-y-1.5">
+        <p>
+          ⚠️ AI results may contain errors. Always verify critical measurements with certified laboratory equipment before commercial use.
+        </p>
+        <p>© {new Date().getFullYear()} Inspectra AI · In-memory processing · No training data stored on server</p>
       </footer>
     </div>
   );
